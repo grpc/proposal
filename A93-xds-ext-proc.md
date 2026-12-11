@@ -452,8 +452,9 @@ proceed on the data plane RPC.  Due to differences in flow control
 semantics across languages, this will look a little different in each
 one:
 
-- In C-core, we will wait for the write to complete on the ext_proc
-  stream before we allow the message to continue on the data plane RPC.
+- In C-core, we will start the write on the ext_proc stream and the
+  write on the data plane RPC in parallel, but we will not tell the
+  sender that the write is complete until both writes have completed.
 - In Java, the application has to explicitly check whether there is flow
   control push-back before doing a write.  For the purposes of that API,
   Java will not consider the flow control available until it passes flow
