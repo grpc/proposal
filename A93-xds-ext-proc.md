@@ -446,11 +446,11 @@ ext_proc server by flow control, then we need some push-back to the
 originator of the stream, or else we would have to buffer messages to
 be sent to the ext_proc server, which can cause OOMs.
 
-For gRPC, we will address this problem by requiring the message to the
-ext_proc server to pass flow control before we allow the message to
-proceed on the data plane RPC.  Due to differences in flow control
-semantics across languages, this will look a little different in each
-one:
+For gRPC, we will address this problem by requiring the message to pass
+flow control on both the data plane stream and the ext_proc stream before
+we release flow control window back to the data plane stream.  Due to
+differences in flow control semantics across languages, this will look a little
+different in each one:
 
 - In C-core, we will start the write on the ext_proc stream and the
   write on the data plane RPC in parallel, but we will not tell the
